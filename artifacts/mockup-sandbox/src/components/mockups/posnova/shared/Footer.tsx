@@ -9,10 +9,9 @@ export function Footer({ navigate }: FooterProps) {
   return (
     <footer style={{ background: colors.obsidian, color: colors.paper, padding: '96px 0 48px' }}>
       <div className="container-wide">
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr', gap: '48px', marginBottom: '80px' }}>
+        <div className="footer-grid" style={{ marginBottom: '80px' }}>
           {/* Brand column */}
           <div>
-            {/* Logo — inverted to white on dark bg */}
             <div style={{ marginBottom: '24px', cursor: 'pointer' }} onClick={() => navigate('landing')}>
               <img
                 src={`${import.meta.env.BASE_URL}posnova-logo.png`}
@@ -45,15 +44,9 @@ export function Footer({ navigate }: FooterProps) {
               Usługi
             </div>
             {['AI dla firm', 'Custom Software', 'LegalTech', 'Automatyzacja', 'Doradztwo', 'Sektor publiczny'].map(s => (
-              <button
-                key={s}
-                onClick={() => navigate('uslugi')}
-                style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
+              <button key={s} onClick={() => navigate('uslugi')} style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
                 onMouseEnter={e => (e.currentTarget.style.color = colors.paper)}
-                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}
-              >
-                {s}
-              </button>
+                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}>{s}</button>
             ))}
           </div>
 
@@ -63,15 +56,9 @@ export function Footer({ navigate }: FooterProps) {
               Produkty
             </div>
             {['ADAM', 'LexMate24', 'RentRadarPL', 'UnityHire', 'O!Lek', 'DineFlirt'].map(p => (
-              <button
-                key={p}
-                onClick={() => navigate('produkty')}
-                style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
+              <button key={p} onClick={() => navigate('produkty')} style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
                 onMouseEnter={e => (e.currentTarget.style.color = colors.paper)}
-                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}
-              >
-                {p}
-              </button>
+                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}>{p}</button>
             ))}
           </div>
 
@@ -80,53 +67,48 @@ export function Footer({ navigate }: FooterProps) {
             <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.16em', color: colors.steel, textTransform: 'uppercase', marginBottom: '20px' }}>
               Instytucja
             </div>
-            {['Manifest', 'Architektura', 'Zespół', 'Status prawny', 'Lab', 'Wpływ społeczny'].map(i => (
-              <button
-                key={i}
-                onClick={() => navigate('instytucja')}
-                style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
+            {[
+              { label: 'Manifest', page: 'instytucja' as const },
+              { label: 'Architektura', page: 'instytucja' as const },
+              { label: 'Zespół', page: 'instytucja' as const },
+              { label: 'Status prawny', page: 'instytucja' as const },
+              { label: 'Lab', page: 'lab' as const },
+              { label: 'Wpływ społeczny', page: 'wplyw' as const },
+            ].map(({ label, page }) => (
+              <button key={label} onClick={() => navigate(page)} style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
                 onMouseEnter={e => (e.currentTarget.style.color = colors.paper)}
-                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}
-              >
-                {i}
-              </button>
+                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}>{label}</button>
             ))}
           </div>
 
-          {/* Kontakt */}
+          {/* Inne */}
           <div>
             <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.16em', color: colors.steel, textTransform: 'uppercase', marginBottom: '20px' }}>
-              Kontakt
+              Inne
             </div>
-            {['Dla biznesu', 'Dla inwestorów', 'Dla mediów', 'Dla grantodawców', 'Kariera', 'Wiedza'].map(k => (
-              <button
-                key={k}
-                onClick={() => navigate('kontakt')}
-                style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
+            {[
+              { label: 'Kariera', page: 'kariera' as const },
+              { label: 'Wiedza / Blog', page: 'wiedza' as const },
+              { label: 'Kontakt — Biznes', page: 'kontakt' as const },
+              { label: 'Kontakt — Inwestorzy', page: 'kontakt' as const },
+              { label: 'Kontakt — Media', page: 'kontakt' as const },
+              { label: 'Kontakt — Granty', page: 'kontakt' as const },
+            ].map(({ label, page }) => (
+              <button key={label} onClick={() => navigate(page)} style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, padding: '4px 0', lineHeight: 1.6, transition: 'color 0.2s', textAlign: 'left' }}
                 onMouseEnter={e => (e.currentTarget.style.color = colors.paper)}
-                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}
-              >
-                {k}
-              </button>
+                onMouseLeave={e => (e.currentTarget.style.color = colors.pewter)}>{label}</button>
             ))}
           </div>
         </div>
 
-        {/* Separator */}
         <div style={{ height: '1px', background: colors.graphite, marginBottom: '48px' }} />
 
-        {/* Bottom bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: '32px' }}>
+        <div className="footer-bottom">
+          <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
             {['Polityka prywatności', 'Regulamin', 'RODO', 'Dostępność'].map(l => (
-              <span
-                key={l}
-                style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.12em', color: colors.slate, textTransform: 'uppercase', cursor: 'pointer', transition: 'color 0.2s' }}
+              <span key={l} style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.12em', color: colors.slate, textTransform: 'uppercase', cursor: 'pointer', transition: 'color 0.2s' }}
                 onMouseEnter={e => (e.currentTarget.style.color = colors.pewter)}
-                onMouseLeave={e => (e.currentTarget.style.color = colors.slate)}
-              >
-                {l}
-              </span>
+                onMouseLeave={e => (e.currentTarget.style.color = colors.slate)}>{l}</span>
             ))}
           </div>
           <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.12em', color: colors.slate, textTransform: 'uppercase' }}>

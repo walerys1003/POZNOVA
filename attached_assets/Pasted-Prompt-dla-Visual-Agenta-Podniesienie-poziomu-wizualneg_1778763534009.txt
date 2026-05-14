@@ -1,0 +1,72 @@
+Prompt dla Visual Agenta – Podniesienie poziomu wizualnego POSNOVA / PZN LABS
+Wizja artystyczna
+
+Stwórz stronę, która oszala motorem wizualnym – nie tylko nowoczesna, ale ikonoclastyczna. To nie jest kolejna strona korporacyjna; to cyfrowy instytut przyszłości, gdzie technologia i wpływ społeczny splatają się w jedną, niepowtarzalną narrację. Wizualnie: architektura przestrzeni, płynne animacje 3D, dyskursywne sekwencje, które opowiadają historię transformacji społecznej poprzez technologię.
+Design Principles (Zasady projektowe)
+
+    Architektura przestrzeni – duże, oddechowe layouty, z przeważeniem białej/przestrzeni negatywnej. Elementy "pływają" w przestrzeni, nie są przyciśnięte do marginesów.
+    Płynne animacje 3D w hero – każda sekcja główna ma animowany element 3D, który nie jest dekoracją, ale metaforą wpływu:
+        Landing: Abstrakcyjna, płynna forma (jak kryształ lub chmura danych) która rozprzestrzenia się na mikroelementy reprezentujące produkty/usługi.
+        Instytucja: Sześcian Nefflera (lub podobny obiekt) obracający się w przestrzeni, z tekstami manifestu pojawiającymi się na jego powierzchni.
+        Lab: Sieć neuronowa lub graf węzłów które dynamicznie łączą się, symbolizując projekty i partnerstwa.
+        Wpływ: Abstrakcyjne postacie ludzkie złożone z cząsteczek, które łączą się w grupę, symbolizując reintegrację.
+    Dyskursywne animacje (narrative animations) – elementy pojawiające się w sekwencjach, opowiadających historię:
+        Tekst nie pojawia się od razu, ale odkrywa się jak mapa.
+        Liczby i dane materializują się z przestrzeni.
+        Zdjęcia/portrety przechodzą transformację z czarno-białego na kolor (akcent #00A3B4) przy hover.
+    Mikrointerakcje z głębią – hover nie tylko zmienia kolor, ale wywołuje falę w otoczeniu elementu, lub przyspiesza animację 3D.
+    Typografia ekspresyjna – użycie GT Sectra Display w dużych rozmiarach, z dynamicznym trackingiem (rozciąganie liter w animacjach). Kombinacja z czcionkami mono dla danych.
+    Paleta z głębią – oprócz bieli/czarnego/szarości, wprowadź subtelne gradienty (od czarnego do ciemnoszarego) i effekty światła (ambient occlusion, soft shadows) w scenach 3D.
+    Responsywność z dynamiką – na mobile animacje 3D są uproszczone, ale zachowują charakter; layouty stają się bardziej liniowe, ale z zachowaniem dużych odstępów.
+
+Techniczne wymagania
+
+    Engine 3D: Three.js lub WebGL z płynnymi animacjami (nie "klatkowe").
+    Styl 3D: Low-poly lub abstract geometric, z matowymi powierzchniami i subtelnym ambient occlusion. Kolory: tylko biel, szarości, akcent #00A3B4 (jako materiał lub światło).
+    Interakcja: Raycasting dla interakcji z obiektami 3D (np. obrót obiektu myszką).
+    Performance: Optymalizacja dla Web GL – użyj Level of Detail (LOD) i instancing tam gdzie możliwe.
+    Fallback: Dla starszych przeglądarek – statyczne obrazy z animowanym CSS.
+    Fonty: Wgraj GT Sectra Display i JetBrains Mono z Google Fonts lub Adobe Fonts.
+    CSS: Użyj CSS Variables dla kolorów, font-family, spacing. Custom cursor (krzyżyk lub kropka) z efektem trail.
+    JavaScript: Intersection Observer dla staged text reveal, GSAP dla płynnych animacji DOM.
+
+Przykładowe sekwencje animacji (dla hero na głównych podstronach)
+Landing (/) – "The Genesis"
+
+    Animacja 3D: Pojawia się abstrakcyjny kryształ (złożony z wielokątów) w centrum. Powoli się rozpływa w chmurę cząsteczek, które potem formują się w sześć kulek (reprezentujące produkty) i cztery płaskie płaszczyzny (usługi). Całość obraca się w przestrzeni.
+    Tekst: "POSNOVA" pojawia się dużą, jasnością, litera po literze, jakby była rzeźbiona w powietrzu.
+    Dane: Liczby (50k+, 2.4M, 72%) wypływają z kryształu i ustawiają się w linii.
+
+Instytucja (/instytucja) – "The Core"
+
+    Animacja 3D: Sześcian Nefflera (geometryczna forma) obraca się w przestrzeni. Na jego ścianach pojawiają się teksty z manifestu, jakby były wypalane laserami.
+    Tekst: "Manifest" pojawia się jako transparent rozwijający się z dołu ekranu.
+    Interakcja: Hover na sześcianie powoduje jego przyspieszenie i zmianę koloru akcentu.
+
+Lab (/lab) – "The Network"
+
+    Animacja 3D: Sieć węzłów (kuleczki) i linii (połączeń) dynamicznie się rozwija, symbolizując projekty i partnerstwa. Kuleczki reprezentują obszary badawcze (AI, LegalTech, itp.).
+    Tekst: "Obszary badawcze" pojawia się jako tytuł na górze, a pod nim węzły podświetlają się przy wymienieniu nazwy.
+    Hover: Najechanie na węzeł powoduje rozświetlenie całego połączenia.
+
+Wpływ (/wplyw) – "The Human Network"
+
+    Animacja 3D: Abstrakcyjne postacie (złożone z cząsteczek) poruszają się w przestrzeni, łączą się w grupy, a potem rozpraszają. Symbolizuje reintegrację i wzajemność.
+    Tekst: "Model reintegracji" pojawia się jako infografika rozwijająca się obok animacji.
+    Dane: Liczby (15+, 50k+ użytkowników) wyskakują z postaci i ustawiają się w tabeli.
+
+Strona /uslugi i /produkty (hub)
+
+    Layout: Grid 3x2 z dużymi kafelkami. Każdy kafelek ma animowany element 3D w tle (np. dla AI Implementation – wirujący neuron; dla Custom Dev – budujący się szkielet aplikacji).
+    Hover: Kafelek przemieszcza się w przestrzeń, a 3D element przyspiesza i zmienia kolor na akcent #00A3B4.
+
+Strona /kariera
+
+    Hero: Droga (linia) prowadząca przez różne krajobrazy (kod, serce, prawo, itp.), symbolizująca ścieżki rozwoju. Animowana linia z punktami kontrolnymi (pozycje w Academy).
+    Tekst: "Academy" pojawia się jako znak drogowy na drodze.
+
+Strona /kontakt
+
+    Hero: Mapa świata (abstrakcyjna, z węzłami) z liniami łączącymi do różnych regionów. Linie pulsują, jakby były żywe.
+    Tekst: "Skontaktuj się" pojawia się jako znak zaproszenia.
+

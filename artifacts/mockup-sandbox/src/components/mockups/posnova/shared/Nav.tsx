@@ -14,6 +14,7 @@ const navLinks: { label: string; page: PageKey }[] = [
   { label: 'Wpływ', page: 'wplyw' },
   { label: 'Instytucja', page: 'instytucja' },
   { label: 'Wiedza', page: 'wiedza' },
+  { label: 'Kariera', page: 'kariera' },
 ]
 
 export function Nav({ navigate, currentPage }: NavProps) {
@@ -45,7 +46,7 @@ export function Nav({ navigate, currentPage }: NavProps) {
 
   const linkStyle = (page: PageKey): React.CSSProperties => ({
     fontFamily: '"JetBrains Mono", monospace',
-    fontSize: '11px',
+    fontSize: '10px',
     letterSpacing: '0.12em',
     textTransform: 'uppercase',
     color: isDark
@@ -57,6 +58,7 @@ export function Nav({ navigate, currentPage }: NavProps) {
     padding: '4px 0',
     transition: 'color 0.2s',
     textDecoration: 'none',
+    whiteSpace: 'nowrap',
   })
 
   return (
@@ -80,7 +82,7 @@ export function Nav({ navigate, currentPage }: NavProps) {
       </div>
 
       {/* Nav links */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
         {navLinks.map(({ label, page }) => (
           <button
             key={page}
@@ -100,14 +102,15 @@ export function Nav({ navigate, currentPage }: NavProps) {
             background: isDark ? colors.paper : colors.obsidian,
             color: isDark ? colors.obsidian : colors.paper,
             border: 'none',
-            padding: '12px 24px',
+            padding: '11px 20px',
             fontFamily: '"JetBrains Mono", monospace',
             fontSize: '10px',
-            letterSpacing: '0.16em',
+            letterSpacing: '0.14em',
             textTransform: 'uppercase',
             cursor: 'pointer',
             borderRadius: 0,
             transition: 'background 0.3s, color 0.3s',
+            whiteSpace: 'nowrap',
           }}
           onClick={() => navigate('kontakt')}
         >

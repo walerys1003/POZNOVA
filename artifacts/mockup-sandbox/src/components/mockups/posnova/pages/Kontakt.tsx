@@ -35,6 +35,14 @@ const paths = [
     email: 'granty@posnova.pl',
     response: '72 godziny',
   },
+  {
+    id: 'partnerzy',
+    label: 'Partnerzy',
+    title: 'Budujesz razem z nami?',
+    desc: 'Partnerstwa technologiczne, white-label, joint ventures, kooperacja B2B i akademicka.',
+    email: 'partnerzy@posnova.pl',
+    response: '48 godzin',
+  },
 ]
 
 export function Kontakt({ navigate }: PageProps) {
@@ -82,7 +90,7 @@ export function Kontakt({ navigate }: PageProps) {
       <section style={{ background: colors.paper, padding: '0 0 96px' }}>
         <div className="container-wide">
           {/* Tabs */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2px', background: colors.mist, marginBottom: '64px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '2px', background: colors.mist, marginBottom: '64px' }}>
             {paths.map(path => (
               <button
                 key={path.id}

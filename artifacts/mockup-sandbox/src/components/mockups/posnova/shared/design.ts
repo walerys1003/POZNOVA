@@ -273,9 +273,63 @@ export const globalStyles = `
     padding: 0 48px;
   }
 
+  /* ── Responsive grid helpers ── */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (max-width: 1200px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
   @media (max-width: 768px) {
     .container-wide, .container-narrow, .container-prose {
-      padding: 0 24px;
+      padding: 0 20px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .btn-primary, .btn-secondary, .btn-secondary-light {
+      padding: 14px 24px;
+      font-size: 10px;
+    }
+
+    /* Stack 2-col grids on mobile */
+    .posnova-root section .grid-2col {
+      grid-template-columns: 1fr !important;
+    }
+
+    .posnova-root section .grid-3col {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .display-text {
+      letter-spacing: -0.02em;
     }
   }
 `
