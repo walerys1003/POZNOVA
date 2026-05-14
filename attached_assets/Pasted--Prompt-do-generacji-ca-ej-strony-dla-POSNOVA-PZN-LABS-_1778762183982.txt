@@ -1,0 +1,48 @@
+
+**Prompt do generacji całej strony dla POSNOVA / PZN LABS**
+
+---
+
+**Marka i wizja:**
+Stwórz stronę dla **POSNOVA** – światowej korporacji społecznej (social cooperative) łączącej wysoką technologię (AI, LegalTech, HealthTech) z ogromnym wpływem społecznym (reintegracja, pracownicy z wykluczenia, 50%+ zainwestowane zysków). Wizualnie: szwajcarski minimalizm, czysta typografia, przestrzeń negatywna, paleta czarnobiała z subtelnymi odcieniami szarości i akcentem "cold steel" (#00A3B4). Motyw kosmiczny (cosmic motif) – nie dosłowne, tylko jako metafora "przestrzeni możliwości", "eksploracji", "przyszłości".
+
+**Design System:**
+- **Kolory:** Czarny (#0A0A0A), biały (#FAFAF7), 9 odcieni szarości (od #F5F5F5 do #1A1A1A), akcent #00A3B4 (cold steel/blue) używany z umiarem (hover, linki).
+- **Typografia:** Display: GT Sectra Display (300-400 light), Body: Söhne/Inter (400), Mono: JetBrains Mono (uppercase dla danych).
+- **Komponenty:** 1px hairline borders, mikrointerakcje (hover morph black↔white), staggered text reveal, custom cursor (kropka lub krzyżyk).
+- **Layout:** Grid-based, modular, asymetryczny gdzie potrzebne, duża przestrzeń oddechu.
+
+**Architektura strony (multi-page):**
+- **Landing (/):** Hero z kosmicznym motywem (np. niewielki element graficzny jak gwiazda/planeta w stylu minimalistycznym), fragment manifestu, mapa instytucji, grid produktów/usług, cytaty prasowe, liczby impact (15+ reintegracji, 50k+ użytkowników, 2.4M PLN revenue, 72% reinvestowane), CTA.
+- **Instytucja (/instytucja):** Hub z kartami do Manifestu, Misji, Wartości, Architektury (wizualna mapa), Zespołu (B&W portrety).
+- **Lab (/lab):** Hub z kartami do Obszarów Badawczych (AI, LegalTech, AgeTech, HealthTech, PropTech, HR-Tech), Projekty (lista produktów z linkami), Publikacje, Open Source API, Partnerstwa.
+- **Wpływ Społeczny (/wplyw):** Model reintegracji, historie pracowników, roczne raporty (PDF), metryki (SROI, IRIS+, SDG).
+- **Usługi (/uslugi):** Grid 6 usług B2B (AI Implementation, Custom Dev, LegalTech White-Label, Process Automation, Consulting, Public Procurement) – każda z własną podstroną.
+- **Kariera (/kariera):** Program reintegracji, Academy (ścieżki: Junior Dev, QA, UI/UX, Prompt Engineer, Sales, Marketing), rekrutacja specjalistów.
+- **Wiedza (/wiedza):** Journal (artykuły thought leadership), Research (white papers), Market Reports, Glossary.
+- **Kontakt (/kontakt):** Segmentowane kontakty (media, inwestorzy, partnerzy, grant-makers).
+
+**Ton i styl:**
+- Język: krótkie, rzeczowe zdania. Bez sentymentów, bez przesadnych przymiotników.
+- Dane: liczby, statystyki, metryki w każdej sekcji.
+- Ton: instytucjonalny, pewny siebie, profesjonalny.
+
+**Specyficzne elementy:**
+- **Hero sections:** Duże nagłówki GT Sectra Display, subtelne animacje tła (np. migotanie gwiazdy), statystyki w formie kodu/klocków.
+- **Gridy:** Produktów/usług – kafelki z nazwą, krótkim opisem, liczbą użytkowników/klientów.
+- **Liczby:** Formatowane jak dane (np. `50k+`, `2.4M`, `72%`).
+- **Mikrointerakcje:** Przy hover na kafelku – zmiana koloru tła z czarnego na biały lub odwrotnie, odsłanianie dodatkowych informacji.
+- **Responsywność:** Mobile-first, ale z zachowaniem estetyki na desktop.
+
+**Dodatkowe wskazówki:**
+- Unikaj gradientów, cieniowania, 3D, zbyt dużej ilości kolorów.
+- Używaj tylko czarno-białych zdjęć (portrety, ilustracje) – z wyjątkiem akcentu #00A3B4.
+- Struktura HTML powinna być semantyczna, z użyciem section, header, footer, nav.
+- CSS: użyj CSS variables dla kolorów, font-family, spacing.
+- JavaScript: proste animacje (Intersection Observer dla staggered text, hover effects).
+
+**Cel:** Stworzyć stronę, która wygląda jak cyfrowy instytut – nowoczesna, zaufana, wpływowa, z głębokim przesłaniem społecznym.
+
+---
+
+**Generuj całą stronę zgodnie z powyższymi wytycznymi.**
