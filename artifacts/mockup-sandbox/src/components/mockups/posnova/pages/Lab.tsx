@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PageProps } from '../types'
-import { colors } from '../shared/design'
+import { colors, fonts } from '../shared/design'
+import { NeuralHero } from '../shared/NeuralHero'
 
 const researchAreas = [
   {
@@ -16,7 +17,7 @@ const researchAreas = [
     id: 'legaltech',
     code: 'R-02',
     name: 'Computational Law & LegalTech',
-    desc: 'Formalizacja polskiego prawa jako struktury danych. Budujemy ontologię polskiego systemu prawnego i narzędzia do automatycznej analizy zmian legislacyjnych oraz ich wpływu na umowy handlowe.',
+    desc: 'Formalizacja polskiego prawa jako struktury danych. Budujemy ontologię polskiego systemu prawnego i narzędzia do automatycznej analizy zmian legislacyjnych.',
     papers: 5,
     projects: ['Lexicon Juris PL v2', 'ContractGraph', 'Monitor Ustaw AI'],
     lead: 'r.pr. K. Wiśniewska',
@@ -33,144 +34,268 @@ const researchAreas = [
 ]
 
 const publications = [
-  { title: 'Reducing Hallucination in Legal LLMs: A RAG-First Approach for Polish Contract Law', year: '2026', venue: 'ACL Workshop on LLMs for Law', authors: ['M. Kowalczyk', 'P. Zieliński'] },
-  { title: 'ContractGraph: Representing Polish Commercial Law as a Knowledge Graph', year: '2026', venue: 'Legal Knowledge and Information Systems (JURIX)', authors: ['K. Wiśniewska', 'M. Kowalczyk'] },
-  { title: 'SROI Measurement for Tech-Enabled Social Cooperatives: A Polish Case Study', year: '2026', venue: 'EMES International Research Conference', authors: ['A. Nowak-Grabowska', 'T. Bąk'] },
-  { title: 'LegalLLM-PL: A Benchmark for Evaluating Polish-Language Legal AI Systems', year: '2026', venue: 'arXiv preprint', authors: ['M. Kowalczyk', 'K. Wiśniewska', 'J. Pawlak'] },
-  { title: 'Adherence Monitoring Through Conversational AI: Clinical Study Design', year: '2026', venue: 'Digital Health Journal', authors: ['P. Zieliński', 'A. Nowak-Grabowska'] },
+  { title: 'Reducing Hallucination in Legal LLMs: A RAG-First Approach for Polish Contract Law', year: '2026', venue: 'ACL Workshop on LLMs for Law', area: 'R-01' },
+  { title: 'ContractGraph: Representing Polish Commercial Law as a Knowledge Graph', year: '2026', venue: 'JURIX 2026', area: 'R-02' },
+  { title: 'SROI Measurement for Tech-Enabled Social Cooperatives: A Polish Case Study', year: '2026', venue: 'EMES International Research Conference', area: 'R-03' },
+  { title: 'LegalLLM-PL: A Benchmark for Evaluating Polish-Language Legal AI Systems', year: '2026', venue: 'arXiv preprint', area: 'R-02' },
+  { title: 'Adherence Monitoring Through Conversational AI: Clinical Study Design', year: '2026', venue: 'Digital Health Journal', area: 'R-01' },
 ]
 
 export function Lab({ navigate }: PageProps) {
-  const [activeArea, setActiveArea] = useState<string | null>(null)
+  const [activeArea, setActiveArea] = useState('ai')
+  const active = researchAreas.find(r => r.id === activeArea)!
 
   return (
     <div>
-      {/* Hero */}
-      <section style={{ background: colors.obsidian, paddingTop: '160px', paddingBottom: '96px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: '-100px', right: '-100px', width: '600px', height: '600px', borderRadius: '50%', border: `1px solid ${colors.graphite}` }} />
-        <div style={{ position: 'absolute', top: '-60px', right: '-60px', width: '400px', height: '400px', borderRadius: '50%', border: `1px solid ${colors.graphite}` }} />
-        <div className="container-wide">
-          <div className="mono-label" style={{ color: colors.steel, marginBottom: '24px' }}>PZN LABS — Centrum Badawcze</div>
-          <h1 className="display-text" style={{ fontSize: 'clamp(48px, 7vw, 112px)', color: colors.paper, maxWidth: '700px', marginBottom: '40px' }}>
-            Badamy.<br />Budujemy.<br />Publikujemy.
+      {/* ── HERO ──────────────────────────────────────────── */}
+      <section style={{
+        background: colors.obsidian,
+        minHeight: '100vh',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+      }}>
+        {/* 3D Neural background, full bleed */}
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+          <NeuralHero height={window.innerHeight} />
+        </div>
+
+        {/* Gradient */}
+        <div style={{
+          position: 'absolute', inset: 0, zIndex: 1,
+          background: 'linear-gradient(180deg, rgba(10,10,11,0.75) 0%, rgba(10,10,11,0.4) 50%, rgba(10,10,11,0.85) 100%)',
+        }} />
+
+        {/* Header content */}
+        <div className="container-wide" style={{ position: 'relative', zIndex: 2, paddingTop: '140px', paddingBottom: '100px' }}>
+          <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: colors.coldSteel, marginBottom: '24px' }}>
+            PZN LABS — Research Institute
+          </div>
+          <h1 style={{
+            fontFamily: fonts.display,
+            fontSize: 'clamp(56px, 9vw, 128px)',
+            fontWeight: 300,
+            color: colors.paper,
+            letterSpacing: '-0.03em',
+            margin: '0 0 32px',
+            lineHeight: 0.95,
+          }}>
+            Lab
           </h1>
-          <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '18px', color: colors.pewter, maxWidth: '520px', lineHeight: 1.7 }}>
-            PZN LABS to wewnętrzne centrum R&D POSNOVA. Trzy obszary badawcze, pięć publikacji w 2026, partnerstwa z uczelniami wyższymi.
+          <p style={{
+            fontFamily: fonts.body,
+            fontSize: 'clamp(16px, 2vw, 20px)',
+            fontWeight: 300,
+            color: colors.silver,
+            maxWidth: '560px',
+            lineHeight: 1.7,
+            margin: 0,
+          }}>
+            Badamy to, co jest trudne. Trzy obszary badawcze, gdzie akademia spotyka się z przemysłem i wpływem społecznym.
           </p>
         </div>
-      </section>
 
-      {/* Stats bar */}
-      <section style={{ background: colors.graphiteDeep, padding: '0' }}>
-        <div className="container-wide">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0' }}>
-            {[
-              { val: '3', label: 'Obszary badawcze' },
-              { val: '5', label: 'Publikacji naukowych' },
-              { val: '3', label: 'Partnerstwa uczelni' },
-              { val: '8', label: 'Projektów aktywnych' },
-            ].map((s, i) => (
-              <div key={i} style={{ padding: '40px 48px', borderRight: i < 3 ? `1px solid ${colors.graphite}` : 'none' }}>
-                <div className="display-text" style={{ fontSize: '56px', color: colors.paper, lineHeight: 1 }}>{s.val}</div>
-                <div className="mono-label" style={{ color: colors.steel, marginTop: '8px' }}>{s.label}</div>
-              </div>
-            ))}
+        {/* Stats bar */}
+        <div style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 2,
+          borderTop: `1px solid ${colors.graphite}`,
+          background: 'rgba(10,10,11,0.8)',
+          backdropFilter: 'blur(12px)',
+        }}>
+          <div className="container-wide">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: colors.graphite }}>
+              {[
+                { val: '3', label: 'Obszary badawcze' },
+                { val: '10', label: 'Aktywne projekty' },
+                { val: '5+', label: 'Publikacje 2026' },
+                { val: '6', label: 'Naukowców' },
+              ].map(s => (
+                <div key={s.label} style={{ background: 'transparent', padding: '32px 36px' }}>
+                  <div style={{ fontFamily: fonts.display, fontSize: '40px', fontWeight: 300, color: colors.coldSteel, lineHeight: 1 }}>
+                    {s.val}
+                  </div>
+                  <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', textTransform: 'uppercase', color: colors.steel, marginTop: '8px' }}>
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Research Areas */}
-      <section style={{ background: colors.paper, padding: '128px 0' }}>
+      {/* ── RESEARCH AREAS ────────────────────────────────── */}
+      <section style={{ background: colors.paper, padding: '140px 0' }}>
         <div className="container-wide">
-          <div className="mono-label" style={{ marginBottom: '24px' }}>Obszary badawcze</div>
-          <h2 className="display-text" style={{ fontSize: 'clamp(36px, 4.5vw, 72px)', color: colors.obsidian, marginBottom: '80px', maxWidth: '560px' }}>
-            Gdzie lokujemy wysiłek naukowy.
+          <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: colors.coldSteel, marginBottom: '16px' }}>
+            Obszary badawcze
+          </div>
+          <h2 style={{
+            fontFamily: fonts.display,
+            fontSize: 'clamp(36px, 5vw, 64px)',
+            fontWeight: 300,
+            color: colors.obsidian,
+            letterSpacing: '-0.02em',
+            margin: '0 0 80px',
+            lineHeight: 1.05,
+          }}>
+            Trzy fronty badań
           </h2>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', background: colors.mist }}>
-            {researchAreas.map((area) => (
-              <div key={area.id}>
+          {/* Tab navigation */}
+          <div style={{ display: 'flex', gap: '1px', background: colors.mist, marginBottom: '1px' }}>
+            {researchAreas.map(area => (
+              <button
+                key={area.id}
+                onClick={() => setActiveArea(area.id)}
+                style={{
+                  flex: 1,
+                  background: activeArea === area.id ? colors.obsidian : colors.paper,
+                  color: activeArea === area.id ? colors.paper : colors.steel,
+                  border: 'none',
+                  padding: '24px 28px',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  transition: 'background 0.3s, color 0.3s',
+                }}
+              >
+                <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', textTransform: 'uppercase', color: activeArea === area.id ? colors.coldSteel : colors.pewter, marginBottom: '6px' }}>
+                  {area.code}
+                </div>
+                <div style={{ fontFamily: fonts.body, fontSize: '15px', fontWeight: 500 }}>
+                  {area.name}
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Active area detail */}
+          <div style={{ background: colors.obsidian, padding: '64px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px' }}>
+            <div>
+              <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', color: colors.coldSteel, textTransform: 'uppercase', marginBottom: '24px' }}>
+                Lead: {active.lead}
+              </div>
+              <p style={{ fontFamily: fonts.body, fontSize: '16px', color: colors.silver, lineHeight: 1.8, margin: '0 0 40px' }}>
+                {active.desc}
+              </p>
+              <div style={{ display: 'flex', gap: '40px' }}>
+                <div>
+                  <div style={{ fontFamily: fonts.display, fontSize: '48px', fontWeight: 300, color: colors.coldSteel, lineHeight: 1 }}>{active.papers}</div>
+                  <div style={{ fontFamily: fonts.mono, fontSize: '10px', color: colors.steel, letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '8px' }}>Publikacje</div>
+                </div>
+                <div>
+                  <div style={{ fontFamily: fonts.display, fontSize: '48px', fontWeight: 300, color: colors.paper, lineHeight: 1 }}>{active.projects.length}</div>
+                  <div style={{ fontFamily: fonts.mono, fontSize: '10px', color: colors.steel, letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '8px' }}>Projekty</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', color: colors.steel, textTransform: 'uppercase', marginBottom: '24px' }}>
+                Aktywne projekty
+              </div>
+              {active.projects.map((proj, i) => (
                 <div
+                  key={proj}
                   style={{
-                    background: activeArea === area.id ? colors.obsidian : colors.paper,
-                    padding: '40px 48px',
-                    cursor: 'pointer',
+                    borderTop: `1px solid ${colors.graphite}`,
+                    padding: '20px 0',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    transition: 'background 0.3s',
                   }}
-                  onClick={() => setActiveArea(activeArea === area.id ? null : area.id)}
                 >
-                  <div>
-                    <span className="mono-label" style={{ color: activeArea === area.id ? colors.steel : colors.coldSteel }}>{area.code}</span>
-                    <h3 style={{ fontFamily: '"Inter", sans-serif', fontSize: '24px', fontWeight: 400, color: activeArea === area.id ? colors.paper : colors.obsidian, marginTop: '8px' }}>{area.name}</h3>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-                    <span className="mono-label" style={{ color: activeArea === area.id ? colors.steel : colors.slate }}>{area.papers} publikacje · Lead: {area.lead}</span>
-                    <span style={{ color: activeArea === area.id ? colors.paper : colors.slate, fontSize: '20px', transition: 'transform 0.3s', transform: activeArea === area.id ? 'rotate(90deg)' : 'none' }}>→</span>
+                  <div style={{ fontFamily: fonts.body, fontSize: '15px', color: colors.silver }}>{proj}</div>
+                  <div style={{ fontFamily: fonts.mono, fontSize: '9px', letterSpacing: '0.12em', color: colors.coldSteel, padding: '4px 10px', border: `1px solid ${colors.coldSteel}` }}>
+                    ACTIVE
                   </div>
                 </div>
-
-                {activeArea === area.id && (
-                  <div style={{ background: colors.graphiteDeep, padding: '48px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px' }}>
-                      <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '16px', color: colors.pewter, lineHeight: 1.8 }}>{area.desc}</p>
-                      <div>
-                        <div className="mono-label" style={{ color: colors.steel, marginBottom: '16px' }}>Aktywne projekty</div>
-                        {area.projects.map((p, pi) => (
-                          <div key={pi} style={{ fontFamily: '"Inter", sans-serif', fontSize: '15px', color: colors.silver, padding: '12px 0', borderBottom: `1px solid ${colors.graphite}`, display: 'flex', justifyContent: 'space-between' }}>
-                            {p} <span style={{ color: colors.steel }}>→</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+              ))}
+              <div style={{ borderTop: `1px solid ${colors.graphite}` }} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Publications */}
-      <section style={{ background: colors.bone, padding: '128px 0' }}>
+      {/* ── PUBLICATIONS ──────────────────────────────────── */}
+      <section style={{ background: colors.bone, padding: '120px 0' }}>
         <div className="container-wide">
-          <div className="mono-label" style={{ marginBottom: '24px' }}>Publikacje 2026</div>
-          <h2 className="display-text" style={{ fontSize: 'clamp(36px, 4vw, 64px)', color: colors.obsidian, marginBottom: '64px' }}>Peer-reviewed.</h2>
+          <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: colors.coldSteel, marginBottom: '16px' }}>
+            Publikacje naukowe
+          </div>
+          <h2 style={{
+            fontFamily: fonts.display,
+            fontSize: 'clamp(32px, 4vw, 56px)',
+            fontWeight: 300,
+            color: colors.obsidian,
+            letterSpacing: '-0.02em',
+            margin: '0 0 64px',
+            lineHeight: 1.05,
+          }}>
+            Selected Papers 2026
+          </h2>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0', background: colors.mist }}>
-            {publications.map((pub, i) => (
-              <div key={i} style={{ background: colors.paper, padding: '32px 48px', borderBottom: `1px solid ${colors.mist}` }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '32px', alignItems: 'start' }}>
-                  <div>
-                    <div className="mono-label" style={{ color: colors.coldSteel, marginBottom: '8px' }}>{pub.venue} · {pub.year}</div>
-                    <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '17px', color: colors.obsidian, lineHeight: 1.5, marginBottom: '8px' }}>{pub.title}</div>
-                    <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '11px', color: colors.steel }}>{pub.authors.join(', ')}</div>
-                  </div>
-                  <button style={{ background: 'none', border: `1px solid ${colors.mist}`, cursor: 'pointer', padding: '8px 16px', fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.12em', color: colors.steel, textTransform: 'uppercase', flexShrink: 0 }}>
-                    PDF →
-                  </button>
+          {publications.map((pub, i) => (
+            <div
+              key={i}
+              style={{
+                borderTop: `1px solid ${colors.mist}`,
+                padding: '36px 0',
+                display: 'grid',
+                gridTemplateColumns: '64px 1fr auto',
+                gap: '32px',
+                alignItems: 'start',
+              }}
+            >
+              <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', color: colors.coldSteel, paddingTop: '4px' }}>
+                {pub.area}
+              </div>
+              <div>
+                <div style={{ fontFamily: fonts.body, fontSize: '16px', fontWeight: 500, color: colors.obsidian, marginBottom: '8px', lineHeight: 1.5 }}>
+                  {pub.title}
+                </div>
+                <div style={{ fontFamily: fonts.mono, fontSize: '11px', color: colors.steel, letterSpacing: '0.08em' }}>
+                  {pub.venue}
                 </div>
               </div>
-            ))}
-          </div>
+              <div style={{ fontFamily: fonts.mono, fontSize: '12px', color: colors.pewter, paddingTop: '4px' }}>
+                {pub.year}
+              </div>
+            </div>
+          ))}
+          <div style={{ borderTop: `1px solid ${colors.mist}` }} />
         </div>
       </section>
 
-      {/* Partnership CTA */}
-      <section style={{ background: colors.obsidian, padding: '96px 0' }}>
-        <div className="container-wide" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '96px', alignItems: 'center' }}>
+      {/* ── OPEN POSITIONS ────────────────────────────────── */}
+      <section style={{ background: colors.obsidian, padding: '120px 0' }}>
+        <div className="container-wide" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
           <div>
-            <div className="mono-label" style={{ color: colors.steel, marginBottom: '16px' }}>Współpraca naukowa</div>
-            <h2 className="display-text" style={{ fontSize: '56px', color: colors.paper, marginBottom: '24px' }}>Prowadzisz badania?</h2>
-            <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '16px', color: colors.pewter, lineHeight: 1.7 }}>
-              Partnerujemy z uczelniami wyższymi i instytutami badawczymi. Oferujemy dostęp do danych z naszych produktów, infrastrukturę obliczeniową i współautorstwo.
+            <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: colors.coldSteel, marginBottom: '16px' }}>
+              Dołącz do zespołu
+            </div>
+            <h2 style={{ fontFamily: fonts.display, fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 300, color: colors.paper, letterSpacing: '-0.02em', margin: '0 0 24px', lineHeight: 1.05 }}>
+              Szukamy<br />badaczy
+            </h2>
+            <p style={{ fontFamily: fonts.body, fontSize: '15px', color: colors.pewter, lineHeight: 1.75, margin: '0 0 40px', maxWidth: '400px' }}>
+              Doktoranci, postdocy i praktycy z AI, prawa lub nauk społecznych. Łączymy rigour akademicki z realnym wpływem.
             </p>
+            <button className="btn-secondary-light" onClick={() => navigate('kariera')}>
+              Otwarte pozycje →
+            </button>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <button className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => navigate('kontakt')}>Nawiąż współpracę →</button>
-            <button className="btn-secondary-light" style={{ justifyContent: 'center' }} onClick={() => navigate('wiedza')}>Baza wiedzy →</button>
+          <div style={{ display: 'grid', gap: '1px', background: colors.graphite }}>
+            {['Researcher — Applied AI (postdoc)', 'Research Engineer — NLP/LLM', 'Legal Researcher — Computational Law'].map(pos => (
+              <div key={pos} style={{ background: colors.graphiteDeep, padding: '28px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ fontFamily: fonts.body, fontSize: '14px', color: colors.silver }}>{pos}</div>
+                <div style={{ fontFamily: fonts.mono, fontSize: '9px', color: colors.coldSteel, padding: '3px 8px', border: `1px solid ${colors.coldSteel}` }}>OPEN</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

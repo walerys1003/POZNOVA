@@ -1,143 +1,508 @@
 import { useEffect, useRef, useState } from 'react'
 import { PageProps } from '../types'
-import { colors } from '../shared/design'
+import { colors, fonts } from '../shared/design'
 import { useReveal, useCounter } from '../shared/useReveal'
+import { CrystalHero } from '../shared/CrystalHero'
 
 const products = [
-  { name: 'ADAM', tag: 'AgeTech', desc: 'Codzienny głos AI, który dzwoni do seniora i przekazuje podsumowanie rodzinie.', status: 'Live', users: '2.1k+' },
-  { name: 'LexMate24', tag: 'LegalTech', desc: 'Asystent prawny AI dla małych firm. Analiza umów w 60 sekund.', status: 'Live', users: '4.8k+' },
-  { name: 'RentRadarPL', tag: 'PropTech', desc: 'Monitoring rynku najmu w czasie rzeczywistym. Alerty cenowe dla wynajmujących.', status: 'Live', users: '12k+' },
-  { name: 'UnityHire', tag: 'HR-Tech', desc: 'Platforma rekrutacji z AI screeningiem i oceną kulturową kandydatów.', status: 'Beta', users: '380+' },
-  { name: 'O!Lek', tag: 'HealthTech', desc: 'Przypomnienia o lekach i monitoring adherencji terapeutycznej dla seniorów.', status: 'Beta', users: '720+' },
-  { name: 'DineFlirt', tag: 'FoodTech', desc: 'Matchmaking kulinarne — AI łączy gości z restauracjami na podstawie smaku.', status: 'Coming Soon', users: '-' },
+  { name: 'ADAM', tag: 'AgeTech', desc: 'Codzienny głos AI, który dzwoni do seniora i przekazuje podsumowanie rodzinie.', status: 'Live', users: '2.1k+', icon: '◉' },
+  { name: 'LexMate24', tag: 'LegalTech', desc: 'Asystent prawny AI dla małych firm. Analiza umów w 60 sekund.', status: 'Live', users: '4.8k+', icon: '⬡' },
+  { name: 'RentRadarPL', tag: 'PropTech', desc: 'Monitoring rynku najmu w czasie rzeczywistym. Alerty cenowe.', status: 'Live', users: '12k+', icon: '◈' },
+  { name: 'UnityHire', tag: 'HR-Tech', desc: 'Platforma rekrutacji z AI screeningiem i oceną kulturową kandydatów.', status: 'Beta', users: '380+', icon: '◇' },
+  { name: 'O!Lek', tag: 'HealthTech', desc: 'Przypomnienia o lekach i monitoring adherencji terapeutycznej.', status: 'Beta', users: '720+', icon: '✦' },
+  { name: 'DineFlirt', tag: 'FoodTech', desc: 'AI matchmaking kulinarny — łączy gości z restauracjami.', status: 'Coming Soon', users: '–', icon: '◎' },
 ]
 
 const services = [
-  { num: '01', name: 'AI Implementation', desc: 'Chatboty, RAG, agenci AI, knowledge bases.', price: 'Od 25k PLN', time: '6–12 tygodni' },
-  { num: '02', name: 'Custom Software', desc: 'SaaSy, mobilne, systemy dedykowane, integracje.', price: 'Od 40k PLN', time: '8–20 tygodni' },
-  { num: '03', name: 'LegalTech White-Label', desc: 'Silniki prawne AI na licencji. Dla kancelarii i firm.', price: 'Od 15k PLN', time: '4–8 tygodni' },
-  { num: '04', name: 'Process Automation', desc: 'RPA, workflow AI, automatyzacja back-office.', price: 'Od 20k PLN', time: '4–10 tygodni' },
-  { num: '05', name: 'Strategic Consulting', desc: 'Audyt AI-readiness, roadmapy transformacji cyfrowej.', price: 'Od 8k PLN', time: '2–4 tygodnie' },
-  { num: '06', name: 'Public Sector', desc: 'Zamówienia publiczne z klauzulami społecznymi.', price: 'Wycena indywidualna', time: 'Wg specyfikacji' },
+  { num: '01', name: 'AI Implementation', desc: 'Chatboty, RAG, agenci AI, knowledge bases.', price: 'Od 25k PLN' },
+  { num: '02', name: 'Custom Software', desc: 'SaaSy, mobilne, systemy dedykowane, integracje.', price: 'Od 40k PLN' },
+  { num: '03', name: 'LegalTech White-Label', desc: 'Silniki prawne AI na licencji. Dla kancelarii i firm.', price: 'Od 15k PLN' },
+  { num: '04', name: 'Process Automation', desc: 'RPA, workflow AI, automatyzacja back-office.', price: 'Od 20k PLN' },
+  { num: '05', name: 'Strategic Consulting', desc: 'Audyt AI-readiness, roadmapy transformacji cyfrowej.', price: 'Od 8k PLN' },
+  { num: '06', name: 'Public Sector', desc: 'Zamówienia publiczne z klauzulami społecznymi.', price: 'Wycena indywidualna' },
 ]
 
-const impactStats = [
-  { value: 15, suffix: '+', label: 'Etatów reintegracyjnych', note: 'Audyt OWES Mazowsze' },
-  { value: 50, suffix: 'k+', label: 'Użytkowników produktów', note: 'Dane własne Q1 2026' },
-  { value: 2.4, suffix: 'M PLN', label: 'Przychodu komercyjnego', note: 'Rok obrotowy 2026' },
-  { value: 72, suffix: '%', label: 'Zysku reinwestowanego', note: 'Statut spółdzielni' },
-  { value: 6, suffix: '', label: 'Produktów SaaS', note: 'PZN LABS portfolio' },
-  { value: 3, suffix: '', label: 'Obszary badawcze', note: 'AI · LegalTech · HealthTech' },
+const stats = [
+  { value: 50, suffix: 'k+', label: 'Użytkowników' },
+  { value: 2.4, suffix: 'M PLN', label: 'Przychód 2026' },
+  { value: 72, suffix: '%', label: 'Reinwestowany zysk' },
+  { value: 15, suffix: '+', label: 'Etatów reintegracyjnych' },
 ]
 
-function ImpactCounter({ stat, visible }: { stat: typeof impactStats[0]; visible: boolean }) {
-  const isFloat = !Number.isInteger(stat.value)
-  const count = useCounter(isFloat ? Math.floor(stat.value * 10) : stat.value, visible, 2000)
+const heroLetters = 'POSNOVA'.split('')
 
-  const display = isFloat
-    ? (count / 10).toFixed(1)
-    : count.toString()
-
+function HeroLetters() {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(true), 200)
+    return () => clearTimeout(t)
+  }, [])
   return (
-    <div style={{ textAlign: 'center' }}>
-      <div className="display-text" style={{ fontSize: 'clamp(48px, 6vw, 88px)', color: colors.paper, lineHeight: 1, marginBottom: '8px' }}>
-        {display}{stat.suffix}
+    <div style={{ display: 'flex', gap: '0.02em', lineHeight: 1 }}>
+      {heroLetters.map((l, i) => (
+        <span
+          key={i}
+          style={{
+            fontFamily: fonts.display,
+            fontSize: 'clamp(72px, 10vw, 148px)',
+            fontWeight: 300,
+            color: colors.paper,
+            letterSpacing: '-0.03em',
+            display: 'inline-block',
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0)' : 'translateY(40px)',
+            transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.07}s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.07}s`,
+          }}
+        >
+          {l}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function CounterStat({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const count = useCounter(ref, value)
+  return (
+    <div ref={ref} style={{ textAlign: 'left' }}>
+      <div style={{
+        fontFamily: fonts.display,
+        fontSize: 'clamp(36px, 5vw, 60px)',
+        fontWeight: 300,
+        color: colors.paper,
+        letterSpacing: '-0.02em',
+        lineHeight: 1,
+      }}>
+        {value % 1 !== 0 ? count.toFixed(1) : Math.round(count)}{suffix}
       </div>
-      <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '15px', color: colors.pewter, marginBottom: '8px', lineHeight: 1.4 }}>
-        {stat.label}
-      </div>
-      <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.12em', color: colors.slate, textTransform: 'uppercase' }}>
-        {stat.note}
+      <div style={{
+        fontFamily: fonts.mono,
+        fontSize: '10px',
+        letterSpacing: '0.14em',
+        textTransform: 'uppercase',
+        color: colors.steel,
+        marginTop: '8px',
+      }}>
+        {label}
       </div>
     </div>
   )
 }
 
 export function Landing({ navigate }: PageProps) {
-  const manifestRef = useReveal()
-  const servicesRef = useReveal()
-  const productsRef = useReveal()
-  const archRef = useReveal()
-  const impactRef = useReveal()
-  const ctaRef = useReveal()
-  const hairlineRef1 = useReveal(0.3)
-  const hairlineRef2 = useReveal(0.3)
+  const [hoveredProduct, setHoveredProduct] = useState<string | null>(null)
+  const [hoveredService, setHoveredService] = useState<string | null>(null)
+  const [taglineVisible, setTaglineVisible] = useState(false)
+  const { ref: sectionRef } = useReveal()
 
-  const [hoveredProduct, setHoveredProduct] = useState<number | null>(null)
-  const [hoveredService, setHoveredService] = useState<number | null>(null)
-  const [hoveredArch, setHoveredArch] = useState<string | null>(null)
+  useEffect(() => {
+    const t = setTimeout(() => setTaglineVisible(true), 800)
+    return () => clearTimeout(t)
+  }, [])
 
   return (
     <div>
-      {/* HERO */}
-      <section style={{ height: '100vh', background: colors.obsidian, display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 60% 60% at 80% 20%, rgba(0,163,180,0.04) 0%, transparent 70%)' }} />
-        <div style={{ position: 'absolute', top: '30%', right: '8%', width: '1px', height: '120px', background: `linear-gradient(to bottom, transparent, ${colors.steel}, transparent)`, opacity: 0.4 }} />
-        <div style={{ position: 'absolute', top: '28%', right: 'calc(8% + 40px)', width: '1px', height: '60px', background: `linear-gradient(to bottom, transparent, ${colors.steel}, transparent)`, opacity: 0.2 }} />
+      {/* ── HERO ─────────────────────────────────────────── */}
+      <section style={{
+        background: colors.obsidian,
+        minHeight: '100vh',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+      }}>
+        {/* Full-bleed 3D canvas behind content */}
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+          <CrystalHero height={window.innerHeight} />
+        </div>
 
-        <div className="container-wide">
-          <div style={{ marginBottom: '40px' }}>
-            <span className="mono-label" style={{ color: colors.steel }}>EST. 2026 · WARSZAWA · SOCIAL COOPERATIVE · DEEP-TECH</span>
-          </div>
+        {/* Gradient overlay left side so text is readable */}
+        <div style={{
+          position: 'absolute', inset: 0, zIndex: 1,
+          background: 'linear-gradient(90deg, rgba(10,10,11,0.92) 0%, rgba(10,10,11,0.65) 55%, rgba(10,10,11,0.0) 100%)',
+        }} />
 
-          <h1 className="display-text" style={{ fontSize: 'clamp(56px, 9vw, 140px)', color: colors.paper, maxWidth: '900px', marginBottom: '48px' }}>
-            Budujemy<br />technologię.<br />Zmieniamy<br />ludzkie życie.
-          </h1>
+        {/* Hero content */}
+        <div className="container-wide" style={{ position: 'relative', zIndex: 2, paddingTop: '120px', paddingBottom: '80px' }}>
+          <div style={{ maxWidth: '660px' }}>
+            <div style={{
+              fontFamily: fonts.mono,
+              fontSize: '10px',
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: colors.coldSteel,
+              marginBottom: '32px',
+              opacity: taglineVisible ? 1 : 0,
+              transform: taglineVisible ? 'translateY(0)' : 'translateY(12px)',
+              transition: 'opacity 0.6s, transform 0.6s',
+            }}>
+              Spółdzielnia Socjalna · PZN LABS · Est. 2026
+            </div>
 
-          <div style={{ height: '1px', width: '80px', background: colors.steel, marginBottom: '40px' }} />
+            <HeroLetters />
 
-          <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '18px', color: colors.pewter, maxWidth: '480px', lineHeight: 1.6, marginBottom: '48px' }}>
-            Spółdzielnia socjalna napędzana przez AI. Sześć produktów. Piętnaście etatów reintegracyjnych. Jedna misja.
-          </p>
+            <div style={{
+              marginTop: '32px',
+              opacity: taglineVisible ? 1 : 0,
+              transform: taglineVisible ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'opacity 1s cubic-bezier(0.16,1,0.3,1) 0.6s, transform 1s cubic-bezier(0.16,1,0.3,1) 0.6s',
+            }}>
+              <p style={{
+                fontFamily: fonts.body,
+                fontSize: 'clamp(17px, 2.2vw, 22px)',
+                fontWeight: 300,
+                color: colors.silver,
+                lineHeight: 1.65,
+                maxWidth: '520px',
+                margin: '0 0 48px',
+              }}>
+                Technologia z misją. Budujemy produkty AI, zatrudniamy osoby wykluczone zawodowo i reinwestujemy&nbsp;72%&nbsp;zysku w transformację społeczną.
+              </p>
 
-          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            <button className="btn-primary" onClick={() => navigate('uslugi')}>
-              Zobacz nasze usługi →
-            </button>
-            <button className="btn-secondary-light" onClick={() => navigate('produkty')}>
-              Poznaj produkty →
-            </button>
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                <button
+                  className="btn-primary"
+                  onClick={() => navigate('uslugi')}
+                  style={{ background: colors.coldSteel, color: colors.paper, border: 'none' }}
+                >
+                  Nasze usługi →
+                </button>
+                <button
+                  className="btn-secondary-light"
+                  onClick={() => navigate('instytucja')}
+                >
+                  Manifest instytucji
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div style={{ position: 'absolute', bottom: '40px', left: '48px', right: '48px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <div className="mono-label" style={{ color: colors.slate }}>POSNOVA / PZN LABS</div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: '1px', height: '40px', background: `linear-gradient(to bottom, transparent, ${colors.steel})` }} />
-            <span className="mono-label" style={{ color: colors.slate }}>Scroll</span>
+        {/* Scroll indicator */}
+        <div style={{
+          position: 'absolute',
+          bottom: '40px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '8px',
+          opacity: 0.4,
+        }}>
+          <div style={{
+            width: '1px',
+            height: '60px',
+            background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.6))',
+            animation: 'scrollPulse 2s ease-in-out infinite',
+          }} />
+          <div style={{ fontFamily: fonts.mono, fontSize: '9px', letterSpacing: '0.18em', color: colors.silver, textTransform: 'uppercase' }}>
+            scroll
           </div>
         </div>
       </section>
 
-      {/* MANIFESTO FRAGMENT */}
-      <section style={{ background: colors.paper, padding: '128px 0' }}>
+      {/* ── STATS STRIP ───────────────────────────────────── */}
+      <section style={{ background: colors.graphiteDeep, borderBottom: `1px solid ${colors.graphite}` }}>
         <div className="container-wide">
-          <div ref={hairlineRef1.ref} className={`hairline-animate ${hairlineRef1.visible ? 'visible' : ''}`} style={{ marginBottom: '80px' }} />
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '96px', alignItems: 'start' }}>
-            <div ref={manifestRef.ref}>
-              <div className="mono-label" style={{ marginBottom: '24px' }}>01 / 08 — Manifest</div>
-              <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '21px', color: colors.graphiteDeep, lineHeight: 1.7, marginBottom: '24px' }}>
-                Technologia nie jest celem sama w sobie. Jest narzędziem. Pytanie, kto ją buduje i dla kogo.
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: '1px',
+            background: colors.graphite,
+          }}>
+            {stats.map(s => (
+              <div key={s.label} style={{ background: colors.graphiteDeep, padding: '48px 40px' }}>
+                <CounterStat value={s.value} suffix={s.suffix} label={s.label} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PRODUCTS ──────────────────────────────────────── */}
+      <section ref={sectionRef} style={{ background: colors.obsidian, padding: '140px 0' }}>
+        <div className="container-wide">
+          {/* Header */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '80px' }}>
+            <div>
+              <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.18em', color: colors.coldSteel, textTransform: 'uppercase', marginBottom: '16px' }}>
+                PZN LABS Portfolio
+              </div>
+              <h2 style={{
+                fontFamily: fonts.display,
+                fontSize: 'clamp(40px, 6vw, 80px)',
+                fontWeight: 300,
+                color: colors.paper,
+                letterSpacing: '-0.02em',
+                margin: 0,
+                lineHeight: 1.05,
+              }}>
+                Produkty<br />
+                <span style={{ color: colors.coldSteel }}>na rynku</span>
+              </h2>
+            </div>
+            <button
+              className="btn-secondary-light"
+              onClick={() => navigate('produkty')}
+              style={{ flexShrink: 0 }}
+            >
+              Wszystkie produkty →
+            </button>
+          </div>
+
+          {/* Product grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: colors.graphite }}>
+            {products.map(p => (
+              <div
+                key={p.name}
+                onClick={() => navigate('produkty')}
+                onMouseEnter={() => setHoveredProduct(p.name)}
+                onMouseLeave={() => setHoveredProduct(null)}
+                style={{
+                  background: hoveredProduct === p.name ? colors.charcoal : colors.graphiteDeep,
+                  padding: '52px 44px',
+                  cursor: 'pointer',
+                  transition: 'background 0.3s',
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                {/* Accent line on hover */}
+                <div style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: '2px',
+                  background: colors.coldSteel,
+                  transform: hoveredProduct === p.name ? 'scaleX(1)' : 'scaleX(0)',
+                  transformOrigin: 'left',
+                  transition: 'transform 0.4s cubic-bezier(0.16,1,0.3,1)',
+                }} />
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '28px' }}>
+                  <div style={{
+                    fontFamily: fonts.mono,
+                    fontSize: '24px',
+                    color: hoveredProduct === p.name ? colors.coldSteel : colors.slate,
+                    transition: 'color 0.3s',
+                  }}>
+                    {p.icon}
+                  </div>
+                  <div style={{
+                    fontFamily: fonts.mono,
+                    fontSize: '9px',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: p.status === 'Live' ? colors.success : p.status === 'Beta' ? colors.coldSteel : colors.slate,
+                    padding: '4px 8px',
+                    border: `1px solid ${p.status === 'Live' ? colors.success : p.status === 'Beta' ? colors.coldSteel : colors.slate}`,
+                  }}>
+                    {p.status}
+                  </div>
+                </div>
+
+                <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', color: colors.steel, textTransform: 'uppercase', marginBottom: '10px' }}>
+                  {p.tag}
+                </div>
+                <div style={{ fontFamily: fonts.display, fontSize: '28px', fontWeight: 300, color: colors.paper, letterSpacing: '-0.01em', marginBottom: '16px', lineHeight: 1.1 }}>
+                  {p.name}
+                </div>
+                <p style={{ fontFamily: fonts.body, fontSize: '14px', color: colors.pewter, lineHeight: 1.65, margin: '0 0 24px' }}>
+                  {p.desc}
+                </p>
+                <div style={{ fontFamily: fonts.mono, fontSize: '11px', color: colors.coldSteel, letterSpacing: '0.1em' }}>
+                  {p.users} użytkowników
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SERVICES ──────────────────────────────────────── */}
+      <section style={{ background: colors.paper, padding: '160px 0' }}>
+        <div className="container-wide">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '120px', alignItems: 'start' }}>
+            {/* Left: header */}
+            <div style={{ position: 'sticky', top: '120px' }}>
+              <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.18em', color: colors.coldSteel, textTransform: 'uppercase', marginBottom: '16px' }}>
+                Komercja z misją
+              </div>
+              <h2 style={{
+                fontFamily: fonts.display,
+                fontSize: 'clamp(36px, 5vw, 72px)',
+                fontWeight: 300,
+                color: colors.obsidian,
+                letterSpacing: '-0.02em',
+                margin: '0 0 32px',
+                lineHeight: 1.05,
+              }}>
+                Usługi<br />dla firm
+              </h2>
+              <p style={{ fontFamily: fonts.body, fontSize: '16px', color: colors.steel, lineHeight: 1.75, margin: '0 0 48px', maxWidth: '380px' }}>
+                Pracujemy z firmami, które rozumieją, że dobra technologia i odpowiedzialność społeczna to nie sprzeczność — to przewaga konkurencyjna.
               </p>
-              <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '17px', color: colors.slate, lineHeight: 1.7, marginBottom: '24px' }}>
-                POSNOVA powstała, żeby udowodnić, że przedsiębiorstwo socjalne może konkurować z każdą agencją IT. Że misja i rentowność nie wykluczają się nawzajem. Że technologia może jednocześnie generować przychód i zmieniać ludzkie losy.
-              </p>
-              <button className="link-arrow" onClick={() => navigate('instytucja', 'manifest')}>
-                Czytaj manifest <span className="arrow-icon">→</span>
+              <button className="btn-primary" onClick={() => navigate('uslugi')}>
+                Wszystkie usługi →
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1px', background: colors.mist }}>
-              {[
-                { num: '6', label: 'Produktów SaaS', sub: 'W portfolio PZN LABS' },
-                { num: '15+', label: 'Etatów reintegracyjnych', sub: 'Osoby zagrożone wykluczeniem' },
-                { num: '1', label: 'Misja', sub: 'Technologia dla ludzi' },
-              ].map((item, i) => (
-                <div key={i} style={{ background: colors.paper, padding: '40px', display: 'flex', alignItems: 'baseline', gap: '24px' }}>
-                  <div className="display-text" style={{ fontSize: '64px', color: colors.obsidian, lineHeight: 1 }}>{item.num}</div>
+            {/* Right: service list */}
+            <div>
+              {services.map((s, i) => (
+                <div
+                  key={s.num}
+                  onMouseEnter={() => setHoveredService(s.num)}
+                  onMouseLeave={() => setHoveredService(null)}
+                  style={{
+                    borderTop: `1px solid ${hoveredService === s.num ? colors.coldSteel : colors.mist}`,
+                    padding: '32px 0',
+                    cursor: 'pointer',
+                    transition: 'border-color 0.3s',
+                    display: 'grid',
+                    gridTemplateColumns: '56px 1fr auto',
+                    gap: '24px',
+                    alignItems: 'start',
+                  }}
+                  onClick={() => navigate('uslugi')}
+                >
+                  <div style={{
+                    fontFamily: fonts.mono,
+                    fontSize: '11px',
+                    letterSpacing: '0.1em',
+                    color: hoveredService === s.num ? colors.coldSteel : colors.silver,
+                    paddingTop: '4px',
+                    transition: 'color 0.3s',
+                  }}>
+                    {s.num}
+                  </div>
                   <div>
-                    <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '16px', color: colors.obsidian, marginBottom: '4px' }}>{item.label}</div>
-                    <div className="mono-label">{item.sub}</div>
+                    <div style={{
+                      fontFamily: fonts.display,
+                      fontSize: '22px',
+                      fontWeight: 300,
+                      color: colors.obsidian,
+                      marginBottom: '8px',
+                      lineHeight: 1.2,
+                    }}>
+                      {s.name}
+                    </div>
+                    <div style={{ fontFamily: fonts.body, fontSize: '14px', color: colors.steel, lineHeight: 1.6 }}>
+                      {s.desc}
+                    </div>
+                  </div>
+                  <div style={{
+                    fontFamily: fonts.mono,
+                    fontSize: '11px',
+                    color: hoveredService === s.num ? colors.obsidian : colors.pewter,
+                    whiteSpace: 'nowrap',
+                    paddingTop: '4px',
+                    transition: 'color 0.3s',
+                  }}>
+                    {s.price}
+                  </div>
+                </div>
+              ))}
+              <div style={{ borderTop: `1px solid ${colors.mist}` }} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MANIFESTO PULL-QUOTE ──────────────────────────── */}
+      <section style={{
+        background: colors.obsidian,
+        padding: '160px 0',
+        position: 'relative',
+        overflow: 'hidden',
+      }}>
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 30% 50%, rgba(0,163,180,0.06) 0%, transparent 60%)',
+          pointerEvents: 'none',
+        }} />
+        <div className="container-narrow" style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.2em', color: colors.coldSteel, textTransform: 'uppercase', marginBottom: '40px' }}>
+            § Manifest
+          </div>
+          <blockquote style={{
+            fontFamily: fonts.display,
+            fontSize: 'clamp(24px, 3.5vw, 52px)',
+            fontWeight: 300,
+            color: colors.paper,
+            letterSpacing: '-0.01em',
+            lineHeight: 1.35,
+            margin: '0 0 56px',
+            borderLeft: `3px solid ${colors.coldSteel}`,
+            paddingLeft: '40px',
+          }}>
+            "Każda złotówka wypracowana przez POSNOVA wraca do ludzi, którzy nie mieli jeszcze swojej szansy na rynku pracy."
+          </blockquote>
+          <div style={{ paddingLeft: '40px', display: 'flex', gap: '48px', flexWrap: 'wrap' }}>
+            <button className="btn-secondary-light" onClick={() => navigate('instytucja')}>
+              Przeczytaj manifest →
+            </button>
+            <button className="btn-secondary-light" onClick={() => navigate('wplyw')}>
+              Mierzony wpływ →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── LAB TEASER ────────────────────────────────────── */}
+      <section style={{ background: colors.paper, padding: '140px 0', borderTop: `1px solid ${colors.mist}` }}>
+        <div className="container-wide">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+            <div>
+              <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.18em', color: colors.coldSteel, textTransform: 'uppercase', marginBottom: '16px' }}>
+                PZN LABS — Research
+              </div>
+              <h2 style={{
+                fontFamily: fonts.display,
+                fontSize: 'clamp(32px, 4.5vw, 64px)',
+                fontWeight: 300,
+                color: colors.obsidian,
+                letterSpacing: '-0.02em',
+                margin: '0 0 24px',
+                lineHeight: 1.08,
+              }}>
+                Badamy<br />
+                co jest trudne
+              </h2>
+              <p style={{ fontFamily: fonts.body, fontSize: '16px', color: colors.steel, lineHeight: 1.75, margin: '0 0 40px', maxWidth: '440px' }}>
+                Applied AI, Computational Law, Social Impact Measurement. Trzy obszary badawcze, 10 aktywnych projektów, 5 publikacji naukowych.
+              </p>
+              <button className="btn-primary" onClick={() => navigate('lab')}>
+                Explore PZN LABS →
+              </button>
+            </div>
+            <div style={{ display: 'grid', gridTemplateRows: 'repeat(3, 1fr)', gap: '1px', background: colors.mist }}>
+              {[
+                { code: 'R-01', name: 'Applied AI & LLM Systems', papers: 3, projects: 3 },
+                { code: 'R-02', name: 'Computational Law & LegalTech', papers: 5, projects: 3 },
+                { code: 'R-03', name: 'Social Impact Measurement', papers: 2, projects: 3 },
+              ].map(area => (
+                <div key={area.code} style={{ background: colors.paper, padding: '32px 36px', cursor: 'pointer' }} onClick={() => navigate('lab')}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.14em', color: colors.coldSteel, marginBottom: '6px' }}>{area.code}</div>
+                      <div style={{ fontFamily: fonts.body, fontSize: '15px', fontWeight: 500, color: colors.obsidian }}>{area.name}</div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '20px' }}>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontFamily: fonts.display, fontSize: '24px', fontWeight: 300, color: colors.obsidian }}>{area.papers}</div>
+                        <div style={{ fontFamily: fonts.mono, fontSize: '9px', color: colors.pewter, letterSpacing: '0.12em' }}>papers</div>
+                      </div>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontFamily: fonts.display, fontSize: '24px', fontWeight: 300, color: colors.obsidian }}>{area.projects}</div>
+                        <div style={{ fontFamily: fonts.mono, fontSize: '9px', color: colors.pewter, letterSpacing: '0.12em' }}>projects</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -146,264 +511,54 @@ export function Landing({ navigate }: PageProps) {
         </div>
       </section>
 
-      {/* SERVICES STRIP */}
-      <section style={{ background: colors.obsidian, padding: '128px 0' }}>
-        <div className="container-wide">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '80px' }}>
-            <div ref={servicesRef.ref}>
-              <div className="mono-label" style={{ color: colors.steel, marginBottom: '24px' }}>02 / 08 — Usługi</div>
-              <h2 className="display-text" style={{ fontSize: 'clamp(40px, 5vw, 80px)', color: colors.paper, maxWidth: '480px' }}>
-                Co dla Was budujemy.
-              </h2>
-            </div>
-            <button className="btn-secondary-light" onClick={() => navigate('uslugi')}>
-              Pełna oferta →
-            </button>
+      {/* ── CTA ───────────────────────────────────────────── */}
+      <section style={{
+        background: colors.coldSteel,
+        padding: '120px 0',
+        position: 'relative',
+        overflow: 'hidden',
+      }}>
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 70% 50%, rgba(255,255,255,0.08) 0%, transparent 60%)',
+          pointerEvents: 'none',
+        }} />
+        <div className="container-narrow" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+          <div style={{ fontFamily: fonts.mono, fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: '24px' }}>
+            Zacznijmy rozmowę
           </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: colors.graphite }}>
-            {services.map((s, i) => (
-              <div
-                key={i}
-                style={{
-                  background: hoveredService === i ? colors.graphiteDeep : colors.obsidian,
-                  padding: '48px',
-                  cursor: 'pointer',
-                  transition: 'background 0.3s',
-                  borderBottom: `1px solid ${colors.graphite}`,
-                }}
-                onClick={() => navigate('uslugi')}
-                onMouseEnter={() => setHoveredService(i)}
-                onMouseLeave={() => setHoveredService(null)}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
-                  <span className="mono-label" style={{ color: colors.steel }}>{s.num}</span>
-                  <span style={{ color: colors.steel, fontSize: '18px', transition: 'transform 0.2s', transform: hoveredService === i ? 'translateX(4px)' : 'none' }}>→</span>
-                </div>
-                <div style={{ height: '1px', background: hoveredService === i ? colors.steel : colors.graphite, marginBottom: '24px', transition: 'background 0.3s' }} />
-                <h3 style={{ fontFamily: '"Inter", sans-serif', fontSize: '22px', fontWeight: 400, color: colors.paper, marginBottom: '12px' }}>{s.name}</h3>
-                <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, lineHeight: 1.6, marginBottom: '24px' }}>{s.desc}</p>
-                <div style={{ display: 'flex', gap: '24px' }}>
-                  <span className="mono-label" style={{ color: colors.coldSteel }}>{s.price}</span>
-                  <span className="mono-label" style={{ color: colors.steel }}>·</span>
-                  <span className="mono-label" style={{ color: colors.steel }}>{s.time}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ marginTop: '64px', textAlign: 'center' }}>
-            <button className="btn-primary" style={{ padding: '20px 48px' }} onClick={() => navigate('kontakt')}>
-              Umów 15-min konsultację →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUCTS GRID */}
-      <section style={{ background: colors.bone, padding: '128px 0' }}>
-        <div className="container-wide">
-          <div ref={hairlineRef2.ref} className={`hairline-animate ${hairlineRef2.visible ? 'visible' : ''}`} style={{ marginBottom: '80px' }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '64px' }}>
-            <div ref={productsRef.ref}>
-              <div className="mono-label" style={{ marginBottom: '24px' }}>03 / 08 — Portfolio</div>
-              <h2 className="display-text" style={{ fontSize: 'clamp(40px, 5vw, 80px)', color: colors.obsidian }}>
-                Sześć SaaSów.<br />Jedna misja.
-              </h2>
-            </div>
-            <button className="link-arrow" onClick={() => navigate('produkty')}>
-              Wszystkie produkty <span className="arrow-icon">→</span>
-            </button>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px', background: colors.mist }}>
-            {products.map((p, i) => (
-              <div
-                key={i}
-                className="card-dark"
-                style={{
-                  background: hoveredProduct === i ? colors.obsidian : colors.graphite,
-                  padding: '48px 40px',
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-                onClick={() => navigate('produkty', p.name.toLowerCase())}
-                onMouseEnter={() => setHoveredProduct(i)}
-                onMouseLeave={() => setHoveredProduct(null)}
-              >
-                {hoveredProduct === i && (
-                  <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: colors.coldSteel }} />
-                )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px' }}>
-                  <span className="mono-label" style={{ color: colors.coldSteel }}>{p.tag}</span>
-                  <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '10px', letterSpacing: '0.1em', color: p.status === 'Live' ? colors.success : p.status === 'Beta' ? colors.accentWarm : colors.steel, textTransform: 'uppercase' }}>
-                    {p.status}
-                  </span>
-                </div>
-                <h3 style={{ fontFamily: '"Playfair Display", Georgia, serif', fontWeight: 300, fontSize: '40px', letterSpacing: '-0.02em', color: colors.paper, marginBottom: '16px', lineHeight: 1 }}>
-                  {p.name}
-                </h3>
-                <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, lineHeight: 1.6, marginBottom: '32px' }}>
-                  {p.desc}
-                </p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="mono-label" style={{ color: colors.steel }}>{p.users} użytkowników</span>
-                  <span style={{ color: colors.paper, fontSize: '16px', transition: 'transform 0.2s', transform: hoveredProduct === i ? 'translateX(6px)' : 'none' }}>→</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* INSTITUTION MAP */}
-      <section style={{ background: colors.paper, padding: '128px 0' }}>
-        <div className="container-wide" ref={archRef.ref}>
-          <div className="mono-label" style={{ marginBottom: '24px' }}>04 / 08 — Architektura</div>
-          <h2 className="display-text" style={{ fontSize: 'clamp(36px, 4.5vw, 72px)', color: colors.obsidian, marginBottom: '80px', maxWidth: '600px' }}>
-            Zaprojektowana struktura, nie przypadkowy wzrost.
+          <h2 style={{
+            fontFamily: fonts.display,
+            fontSize: 'clamp(32px, 5vw, 72px)',
+            fontWeight: 300,
+            color: colors.paper,
+            letterSpacing: '-0.02em',
+            margin: '0 0 20px',
+            lineHeight: 1.05,
+          }}>
+            Budujemy razem.
           </h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0' }}>
-            {[
-              { id: 'posnova', label: 'POSNOVA', sub: 'Holding strategiczny', desc: 'Zarządza kapitałem, strategią i marką. Odpowiada za kierunek całej grupy i relacje z inwestorami.' },
-              { id: 'pzn', label: 'PZN LABS', sub: 'Laboratorium R&D', desc: 'Centrum badań i innowacji. Tu rodzą się produkty zanim staną się biznesem.' },
-              { id: 'spoldzielnia', label: 'Spółdzielnia Socjalna', sub: 'Mózg operacyjny', desc: 'Realizuje usługi B2B i zarządza programem reintegracji. Status PS.' },
-              { id: 'produkty', label: '6 Produktów + Usługi B2B', sub: 'Portfel rynkowy', desc: 'ADAM · LexMate24 · RentRadarPL · UnityHire · O!Lek · DineFlirt + full-stack services.' },
-            ].map((node, i) => (
-              <div key={node.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-                {i > 0 && (
-                  <div style={{ width: '1px', height: '40px', background: `linear-gradient(to bottom, ${colors.mist}, ${colors.silver})` }} />
-                )}
-                <div
-                  style={{
-                    background: hoveredArch === node.id ? colors.obsidian : colors.bone,
-                    color: hoveredArch === node.id ? colors.paper : colors.obsidian,
-                    border: `1px solid ${hoveredArch === node.id ? colors.obsidian : colors.mist}`,
-                    padding: '32px 48px',
-                    width: `${90 - i * 14}%`,
-                    cursor: 'pointer',
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    textAlign: 'center',
-                  }}
-                  onMouseEnter={() => setHoveredArch(node.id)}
-                  onMouseLeave={() => setHoveredArch(null)}
-                  onClick={() => navigate('instytucja', 'architektura')}
-                >
-                  <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '20px', fontWeight: 500, marginBottom: '4px' }}>{node.label}</div>
-                  <div className="mono-label" style={{ color: hoveredArch === node.id ? colors.pewter : colors.steel, marginBottom: hoveredArch === node.id ? '16px' : '0', transition: 'all 0.3s' }}>{node.sub}</div>
-                  {hoveredArch === node.id && (
-                    <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, lineHeight: 1.6, maxWidth: '480px', margin: '0 auto' }}>{node.desc}</div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRESS QUOTES */}
-      <section style={{ background: colors.graphiteDeep, padding: '96px 0' }}>
-        <div className="container-wide">
-          <div className="mono-label" style={{ color: colors.steel, marginBottom: '64px', textAlign: 'center' }}>Wybrane referencje i partnerstwa</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px', background: colors.graphite }}>
-            {[
-              { quote: 'POSNOVA pokazuje, że spółdzielnia socjalna może konkurować z każdą agencją IT. Ich wdrożenie AI obniżyło nasze koszty o 40% w 3 miesiące.', name: 'Anna Kowalska', role: 'COO, MŚP FinTech', year: '2026' },
-              { quote: 'Jedyna firma, która rozumiała nasze potrzeby jako JST i spełniła klauzule społeczne bez kompromisów w jakości kodu.', name: 'Marek Wiśniewski', role: 'Dyrektor IT, Urząd m.st. Warszawy', year: '2026' },
-              { quote: 'PZN LABS to nie agencja — to partner badawczy. Ich podejście do AI jest na poziomie akademickim, wyniki biznesowe.', name: 'Prof. Karolina Mazur', role: 'Kierownik Katedry AI, Politechnika Warszawska', year: '2026' },
-            ].map((q, i) => (
-              <div key={i} style={{ background: colors.graphiteDeep, padding: '48px' }}>
-                <div style={{ fontSize: '32px', color: colors.steel, marginBottom: '24px', fontFamily: 'Georgia, serif', lineHeight: 1 }}>"</div>
-                <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '16px', color: colors.silver, lineHeight: 1.7, marginBottom: '32px', fontStyle: 'italic' }}>
-                  {q.quote}
-                </p>
-                <div style={{ height: '1px', background: colors.graphite, marginBottom: '24px' }} />
-                <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '14px', color: colors.pewter, marginBottom: '4px' }}>{q.name}</div>
-                <div className="mono-label" style={{ color: colors.steel }}>{q.role} · {q.year}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* IMPACT DASHBOARD */}
-      <section style={{ background: colors.obsidian, padding: '128px 0' }} ref={impactRef.ref}>
-        <div className="container-wide">
-          <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-            <div className="mono-label" style={{ color: colors.steel, marginBottom: '24px' }}>05 / 08 — Impact</div>
-            <h2 className="display-text" style={{ fontSize: 'clamp(40px, 5vw, 80px)', color: colors.paper }}>
-              Liczby mówią.<br />Misja działa.
-            </h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: colors.graphite }}>
-            {impactStats.map((stat, i) => (
-              <div key={i} style={{ background: colors.obsidian, padding: '64px 40px' }}>
-                <ImpactCounter stat={stat} visible={impactRef.visible} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* THREE-PATH CTA */}
-      <section style={{ background: colors.paper, padding: '128px 0' }} ref={ctaRef.ref}>
-        <div className="container-wide">
-          <div className="mono-label" style={{ marginBottom: '24px', textAlign: 'center' }}>06 / 08 — Ścieżki</div>
-          <h2 className="display-text" style={{ fontSize: 'clamp(40px, 5vw, 80px)', color: colors.obsidian, textAlign: 'center', marginBottom: '80px' }}>
-            Jak możemy<br />współpracować?
-          </h2>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px', background: colors.mist }}>
-            {[
-              {
-                label: 'Dla biznesu',
-                title: 'Budujemy\ntechnologię.',
-                desc: 'Wdrożenia AI, custom software, automatyzacja procesów. Mierzalne wyniki w 6–16 tygodni.',
-                cta: 'Zobacz usługi →',
-                page: 'uslugi' as const,
-                bg: colors.obsidian,
-                textColor: colors.paper,
-              },
-              {
-                label: 'Dla inwestorów',
-                title: 'Budujemy\nportfolio.',
-                desc: 'Sześć produktów SaaS z rosnącymi bazami użytkowników. Inwestycja z podwójnym zwrotem: finansowym i społecznym.',
-                cta: 'Porozmawiajmy →',
-                page: 'kontakt' as const,
-                bg: colors.bone,
-                textColor: colors.obsidian,
-              },
-              {
-                label: 'Dla pracowników',
-                title: 'Budujemy\nkariery.',
-                desc: 'Program reintegracji zawodowej. Akademie kompetencji. Mentoring. Praca w prawdziwej firmie technologicznej.',
-                cta: 'Dołącz do nas →',
-                page: 'kariera' as const,
-                bg: colors.graphiteDeep,
-                textColor: colors.paper,
-              },
-            ].map((path, i) => (
-              <div
-                key={i}
-                style={{ background: path.bg, padding: '64px 48px', cursor: 'pointer', transition: 'transform 0.3s', display: 'flex', flexDirection: 'column', minHeight: '420px' }}
-                onClick={() => navigate(path.page)}
-                onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-4px)')}
-                onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
-              >
-                <div className="mono-label" style={{ color: i === 1 ? colors.steel : colors.pewter, marginBottom: '40px' }}>{path.label}</div>
-                <h3 className="display-text" style={{ fontSize: '48px', color: path.textColor, marginBottom: '24px', whiteSpace: 'pre-line', flex: 1 }}>
-                  {path.title}
-                </h3>
-                <p style={{ fontFamily: '"Inter", sans-serif', fontSize: '15px', color: i === 1 ? colors.slate : colors.pewter, lineHeight: 1.7, marginBottom: '40px' }}>
-                  {path.desc}
-                </p>
-                <button className="mono-label" style={{ background: 'none', border: 'none', cursor: 'pointer', color: i === 1 ? colors.obsidian : colors.paper, textAlign: 'left', padding: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  {path.cta}
-                </button>
-              </div>
-            ))}
-          </div>
+          <p style={{ fontFamily: fonts.body, fontSize: '17px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.7, margin: '0 auto 48px', maxWidth: '480px' }}>
+            Projekt AI, transformacja cyfrowa, inwestycja z misją lub po prostu chcesz wiedzieć więcej.
+          </p>
+          <button
+            onClick={() => navigate('kontakt')}
+            style={{
+              background: colors.paper,
+              color: colors.coldSteel,
+              border: 'none',
+              padding: '18px 44px',
+              fontFamily: fonts.mono,
+              fontSize: '11px',
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              fontWeight: 500,
+            }}
+          >
+            Napisz do nas →
+          </button>
         </div>
       </section>
     </div>

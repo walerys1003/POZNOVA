@@ -38,6 +38,26 @@ export const easing = {
 export const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Playfair+Display:wght@300;400&display=swap');
 
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.7); }
+    50% { opacity: 0.7; transform: scaleY(1); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
   .posnova-root {
     font-family: "Inter", system-ui, sans-serif;
     background: #FAFAF7;

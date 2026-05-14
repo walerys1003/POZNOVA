@@ -11,6 +11,9 @@ export const modules: ModuleMap = {
   "./components/mockups/posnova/pages/Uslugi.tsx": () => import("../components/mockups/posnova/pages/Uslugi.tsx"),
   "./components/mockups/posnova/pages/Wiedza.tsx": () => import("../components/mockups/posnova/pages/Wiedza.tsx"),
   "./components/mockups/posnova/pages/Wplyw.tsx": () => import("../components/mockups/posnova/pages/Wplyw.tsx"),
+  "./components/mockups/posnova/shared/CrystalHero.tsx": () => import("../components/mockups/posnova/shared/CrystalHero.tsx"),
   "./components/mockups/posnova/shared/Footer.tsx": () => import("../components/mockups/posnova/shared/Footer.tsx"),
-  "./components/mockups/posnova/shared/Nav.tsx": () => import("../components/mockups/posnova/shared/Nav.tsx")
+  "./components/mockups/posnova/shared/Nav.tsx": () => import("../components/mockups/posnova/shared/Nav.tsx"),
+  "./components/mockups/posnova/shared/NeuralHero.tsx": () => import("../components/mockups/posnova/shared/NeuralHero.tsx"),
+  "./components/mockups/posnova/shared/ParticleHumans.tsx": () => import("../components/mockups/posnova/shared/ParticleHumans.tsx")
 };
